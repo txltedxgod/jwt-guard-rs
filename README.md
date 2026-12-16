@@ -1,5 +1,7 @@
 # jwt-guard-rs
 
+[English](README.md) · [Українська](README.uk.md)
+
 [![Rust CI](https://github.com/txltedxgod/jwt-guard-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/jwt-guard-rs/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Rust](https://img.shields.io/badge/rust-Axum-DEA584.svg?logo=rust&logoColor=white)](https://www.rust-lang.org/)
