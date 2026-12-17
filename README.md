@@ -2,43 +2,57 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/jwt-guard-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/jwt-guard-rs/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 JWT authentication and token revocation service built in **Rust** with **Axum 0.8**, **Argon2** password verification, and **Redis** JTI blacklist checks.
+
+## Highlights
+
+- **Focused Rust codebase** — structured around `CONTRIBUTING.md`.
+- **Automated verification** — includes local checks and GitHub Actions CI.
 
 ---
 
 ## Architecture
 
-- **`POST /auth/login`**: Verifies credentials against Argon2 hash (`AUTH_USERNAME`, `AUTH_PASSWORD_HASH` or `AUTH_PASSWORD`) and issues an `HS256` JWT.
-- **`GET /auth/verify`**: Validates the `Authorization: Bearer <token>` signature, checks the `jti` claim against the Redis revocation blacklist, and returns the decoded `Claims` JSON.
-- **`POST /auth/revoke`**: Adds the token's `jti` to Redis with TTL matching remaining token lifetime.
-- **`GET /healthz`**: Service health endpoint.
+```mermaid
+flowchart LR
+    IN[Input / Requests] --> CORE[Rust Engine]
+    CORE --> OUT[Response / Output]
+```
 
-## Quick Start
+## Project layout
 
-Requires a running Redis instance (`REDIS_URL`, default `redis://127.0.0.1/`):
+```text
+CONTRIBUTING.md
+Cargo.toml
+Dockerfile
+Makefile
+SECURITY.md
+assets/ (demo.gif, demo.mp4)
+src/ (auth.rs, handlers.rs, lib.rs, main.rs...)
+tests/ (claims_test.rs)
+```
+
+## Quick start
 
 ```bash
-export JWT_SECRET="change-me-in-production"
-export REDIS_URL="redis://127.0.0.1:6379"
-cargo run
+cargo build --release
 ```
 
 ### Docker
 
 ```bash
 docker build -t jwt-guard-rs .
-docker run --rm -p 8080:8080 -e REDIS_URL=redis://host.docker.internal:6379 jwt-guard-rs
 ```
 
-## Testing & Linting
+## Testing
 
 ```bash
-cargo fmt --all -- --check
 cargo clippy --all-targets -- -D warnings
-cargo test --all --verbose
+cargo test --all
 ```
-
-> **Note**: `tests/claims_test.rs` covers `/healthz`, `/auth/login`, and unauthenticated `/auth/verify` responses; Redis-backed revocation flows require a live Redis instance.
 
 ## License
 

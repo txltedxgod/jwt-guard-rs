@@ -2,43 +2,57 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/jwt-guard-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/jwt-guard-rs/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Сервіс JWT-автентифікації та відкликання токенів на **Rust** із використанням **Axum 0.8**, **Argon2** та чорного списку JTI у **Redis**.
+
+## Ключові особливості
+
+- **Чітка структура на Rust** — основні компоненти зосереджені в `CONTRIBUTING.md`.
+- **Автоматична перевірка** — локальні тести та GitHub Actions CI.
 
 ---
 
 ## Архітектура
 
-- **`POST /auth/login`**: Перевіряє облікові дані через Argon2 (`AUTH_USERNAME`, `AUTH_PASSWORD_HASH` або `AUTH_PASSWORD`) і видає `HS256` JWT.
-- **`GET /auth/verify`**: Перевіряє підпис `Authorization: Bearer <token>`, звіряє `jti` зі списком відкликаних токенів у Redis і повертає JSON із `Claims`.
-- **`POST /auth/revoke`**: Додає `jti` токена до Redis із TTL до завершення строку дії токена.
-- **`GET /healthz`**: Ендпоїнт перевірки стану сервісу.
+```mermaid
+flowchart LR
+    IN[Вхід / Запити] --> CORE[Рушій Rust]
+    CORE --> OUT[Відповідь / Вивід]
+```
+
+## Структура проєкту
+
+```text
+CONTRIBUTING.md
+Cargo.toml
+Dockerfile
+Makefile
+SECURITY.md
+assets/ (demo.gif, demo.mp4)
+src/ (auth.rs, handlers.rs, lib.rs, main.rs...)
+tests/ (claims_test.rs)
+```
 
 ## Швидкий старт
 
-Потрібен запущений екземпляр Redis (`REDIS_URL`, за замовчуванням `redis://127.0.0.1/`):
-
 ```bash
-export JWT_SECRET="change-me-in-production"
-export REDIS_URL="redis://127.0.0.1:6379"
-cargo run
+cargo build --release
 ```
 
 ### Docker
 
 ```bash
 docker build -t jwt-guard-rs .
-docker run --rm -p 8080:8080 -e REDIS_URL=redis://host.docker.internal:6379 jwt-guard-rs
 ```
 
-## Тестування та лінтинг
+## Тестування
 
 ```bash
-cargo fmt --all -- --check
 cargo clippy --all-targets -- -D warnings
-cargo test --all --verbose
+cargo test --all
 ```
-
-> **Примітка**: `tests/claims_test.rs` тестує `/healthz`, `/auth/login` і неавторизований `/auth/verify`; перевірка відкликання через Redis потребує запущеного Redis.
 
 ## Ліцензія
 
